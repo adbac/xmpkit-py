@@ -237,6 +237,8 @@ jobs:
       - publish-to-pypi
     runs-on: ubuntu-latest
     steps:
+      - name: Debug files
+        run: find ./dist/
       - name: Create release
         run: gh release create ${RELEASE_TAG} './dist/wheels-*/*' --generate-notes --title ${RELEASE_TAG}
         env:
