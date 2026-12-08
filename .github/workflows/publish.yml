@@ -205,8 +205,11 @@ jobs:
       - publish-to-pypi
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Create release
-        run: gh release create ${RELEASE_TAG} --generate-notes --title ${RELEASE_TAG}
+        run: gh release create ${RELEASE_TAG} './dist/wheels-*/*' --generate-notes --title ${RELEASE_TAG}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
