@@ -208,6 +208,8 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - name: Download distributions artifact
+        uses: actions/download-artifact@v8.0.2
       - name: Create release
         run: gh release create ${RELEASE_TAG} './dist/wheels-*/*' --generate-notes --title ${RELEASE_TAG}
         env:
